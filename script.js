@@ -1,11 +1,14 @@
-const SCALES={bd:[["A+",80,4],["A",75,3.75],["A-",70,3.5],["B+",65,3.25],["B",60,3],["B-",55,2.75],["C+",50,2.5],["C",45,2.25],["D",40,2]],
+const SCALES={edu:[["A",93,4],["A-",89,3.7],["B+",86,3.3],["B",82,3],["B-",79,2.7],["C+",75,2.3],["C",72,2],["C-",69,1.7],["D+",65,1.3],["D",60,1]],
+bd:[["A+",80,4],["A",75,3.75],["A-",70,3.5],["B+",65,3.25],["B",60,3],["B-",55,2.75],["C+",50,2.5],["C",45,2.25],["D",40,2]],
 us:[["A",93,4],["A-",90,3.7],["B+",87,3.3],["B",83,3],["B-",80,2.7],["C+",77,2.3],["C",73,2],["C-",70,1.7],["D+",67,1.3],["D",60,1]]};
-const EXAMPLE={example:true,target:3.5,ndays:21,hours:6,scale:"bd",floor:40,done:{},courses:[
-{name:"Calculus",credits:3,mark:68,weight:50},{name:"Physics",credits:3,mark:74,weight:50},{name:"Programming",credits:3,mark:85,weight:60},{name:"English",credits:2,mark:78,weight:50},{name:"Physics Lab",credits:1.5,mark:82,weight:70}]};
+const EXAMPLE={example:true,target:3.5,ndays:21,hours:6,scale:"edu",edu:true,floor:40,done:{},courses:[
+{name:"Calculus",credits:3,mark:84,weight:50},{name:"Physics",credits:3,mark:86,weight:50},{name:"Programming",credits:3,mark:90,weight:60},{name:"English",credits:2,mark:88,weight:50},{name:"Physics Lab",credits:1.5,mark:92,weight:70}]};
 const $=id=>document.getElementById(id);
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 let S=JSON.parse(JSON.stringify(EXAMPLE)),plan=null,whatIf={};
 try{const v=JSON.parse(localStorage.getItem("sprint"));if(v&&v.courses)S=v}catch(e){}
+if(!S.edu){S.scale="edu";S.edu=true}
+$("scale").prepend(new Option("East Delta University (93+ = 4.00)","edu"));
 const save=()=>{try{localStorage.setItem("sprint",JSON.stringify(S))}catch(e){}};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
 
@@ -60,7 +63,7 @@ $("clear").onclick=()=>{S.courses=[{name:"",credits:3,mark:70,weight:50}];S.done
 /* ---- output ---- */
 function render(){
   $("example").hidden=!S.example;
-  const scale=SCALES[S.scale]||SCALES.bd;
+  const scale=SCALES[S.scale]||SCALES.edu;
   const courses=S.courses.map((c,i)=>({name:String(c.name).trim()||"Course "+(i+1),credits:clamp(c.credits,0,8),mark:clamp(c.mark,0,100),weight:clamp(c.weight,0,95)})).filter(c=>c.credits>0);
   const target=clamp(S.target,0,4),ndays=Math.round(clamp(S.ndays,0,120)),hours=clamp(S.hours,0,14);
   if(!courses.length){plan=null;$("summary").textContent="Add a course with credit hours to see your marks.";$("results").replaceChildren();$("split").replaceChildren();$("days").replaceChildren();$("progress").textContent="";return}
