@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusCraft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="hero"><h1>Focus<span>Craft</span></h1><p>Exam survival and study sprint simulator.</p><p>Find the lowest final exam marks that reach your target GPA, then split the remaining days between your courses.</p></div>
+
+<section>
+<div class="row"><h2>Your semester</h2><span class="mute" id="example">Showing example courses. Replace them with yours.</span></div>
+<div class="grid">
+<label>Target semester GPA<input id="target" type="number" min="0" max="4" step="0.01"></label>
+<label>Days left until finals<input id="ndays" type="number" min="1" max="120"></label>
+<label>Study hours per day<input id="hours" type="number" min="0.5" max="14" step="0.5"></label>
+<label>Grading scale<select id="scale"><option value="bd">Bangladesh UGC (80+ = 4.00)</option><option value="us">US 4.0 (93+ = 4.00)</option></select></label>
+<label>Lowest final mark you must score<input id="floor" type="number" min="0" max="100"></label>
+</div>
+<p class="mute">For each course, "Mark so far" is your percentage on quizzes, midterm, assignments and attendance. "Counted so far" is how much of the course total that work is worth.</p>
+<div id="courses" style="display:grid;gap:10px"></div>
+<div class="row"><button id="add" type="button">Add course</button><button id="clear" type="button">Clear all courses</button></div>
+</section>
+
+<section aria-live="polite"><h2>Minimum marks on finals</h2><div id="summary"></div><div id="results" style="display:grid;gap:12px"></div></section>
+
+<section><h2>Study sprint</h2><div id="split" class="scroll"></div><p id="progress" class="mute"></p><div id="days"></div></section>
+
+<section><h2>Study coach</h2>
+<p class="mute" id="chatnote">Ask about revision methods, a hard course or exam nerves. The coach can see your plan above.</p>
+<div id="log"></div>
+<div class="row" id="quick" style="justify-content:flex-start"></div>
+<form class="ask" id="ask"><input id="q" aria-label="Your question" placeholder="How should I revise my hardest course?" autocomplete="off"><button class="go" id="send">Ask</button></form>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
