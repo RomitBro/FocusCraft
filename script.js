@@ -48,11 +48,13 @@ function schedule(courses,pick,ndays,hours){
 function drawCourses(){
   $("courses").replaceChildren(...S.courses.map((c,i)=>{
     const field=(label,key,type,attrs)=>{const inp=el("input",{type,value:c[key],id:key+i,...attrs});
-      inp.oninput=()=>{c[key]=type==="number"?inp.value===""?"":Number(inp.value):inp.value;changed()};return el("label",{},label,inp)};
-    const del=el("button",{type:"button",textContent:"Remove"});
+      inp.oninput=()=>{c[key]=type==="number"?inp.value===""?"":Number(inp.value):inp.value;changed()};inp.setAttribute("aria-label",label);return inp};
+    const del=el("button",{type:"button",textContent:"\u00d7",className:"remove",title:"Remove course"});
+    del.setAttribute("aria-label","Remove "+(c.name||"course "+(i+1)));
     del.onclick=()=>{S.courses.splice(i,1);S.done={};drawCourses();changed()};
     return el("div",{className:"course"},field("Course","name","text",{}),field("Credits","credits","number",{min:0.5,max:8,step:0.25}),
       field("Mark so far %","mark","number",{min:0,max:100}),field("Counted so far %","weight","number",{min:0,max:95}),del)}));
+  if(S.courses.length){const head=el("div",{className:"course head"},...["Course","Credits","Mark so far %","Counted so far %",""].map(t=>el("span",{textContent:t})));head.setAttribute("aria-hidden","true");$("courses").prepend(head)}
 }
 for(const k of ["target","ndays","hours","scale","floor"])$(k).oninput=e=>{S[k]=k==="scale"?e.target.value:e.target.value===""?"":Number(e.target.value);if(k==="scale"&&S.target>4)S.target=4;changed()};
 const fill=()=>{for(const k of ["target","ndays","hours","scale","floor"])$(k).value=S[k]};
@@ -70,11 +72,11 @@ function render(){
   const r=solve(courses,scale,target,clamp(S.floor,0,100));
   const sum=el("p",{className:r.ok?"good":"bad"});
   sum.textContent=r.ok?`A ${target.toFixed(2)} GPA is reachable. Score at least these marks on your finals.`:`A ${target.toFixed(2)} GPA is out of reach this semester. The best possible is ${r.max.toFixed(2)}, and the marks below get you there.`;
-  const proj=el("p",{className:"row"});
+  const proj=el("div",{className:"sim"});
   const gpaNow=()=>{let q=0;courses.forEach((c,i)=>{const need=r.pick[i].need,f=whatIf[i]??need??0,t=c.mark*c.weight/100+f*(1-c.weight/100);
     const hit=scale.find(s=>t>=s[1]-1e-9);if(hit&&f>=clamp(S.floor,0,100))q+=hit[2]*c.credits});return q/r.credits};
-  const showProj=()=>{const g=gpaNow();proj.replaceChildren(el("span",{textContent:"Simulated GPA with the slider marks below"}),el("strong",{className:"big",textContent:g.toFixed(2)}))};
-  $("summary").replaceChildren(sum,proj);
+  const showProj=()=>{const g=gpaNow();proj.replaceChildren(el("span",{textContent:"Simulated GPA"}),el("strong",{className:"big",textContent:g.toFixed(2)}))};
+  $("summary").replaceChildren(el("div",{className:"sumrow"},el("div",{},sum,el("p",{className:"mute",textContent:"Move the sliders below to try other marks."})),proj));
   $("results").replaceChildren(...courses.map((c,i)=>{
     const o=r.pick[i],val=el("span",{className:"mute"});
     const slider=el("input",{type:"range",min:0,max:100,value:whatIf[i]??o.need??0,id:"sim"+i});
