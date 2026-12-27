@@ -19,8 +19,9 @@ button.go{background:var(--accent);border-color:var(--accent);color:var(--on)}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.course{display:grid;gap:8px;grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end;border-bottom:1px solid var(--line);padding-bottom:10px}
-@media(max-width:620px){.course{grid-template-columns:1fr 1fr 1fr}.course label:first-child{grid-column:1/-1}.course button{grid-column:1/-1}}
+.course{display:grid;gap:8px;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) 32px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.course.head{font-size:12px;font-weight:600;color:var(--mute);align-items:end;padding-bottom:4px}
+@media(max-width:620px){.course{gap:5px;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr)) 28px}.course input{padding-inline:5px}.course.head{font-size:11px;line-height:1.3}}
 .big{font:700 2.2rem/1 "Space Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 60%,var(--mark) 60%);justify-self:start}
 .res{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
@@ -42,3 +43,24 @@ button{border-radius:999px}button:hover:not(:disabled){border-color:var(--accent
 .res{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:12px;background:var(--bg)}
 .res input,.res details{background:transparent}
 th{color:var(--accent)}
+
+/* bigger study-day checkboxes */
+.day input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:2px 0 0;padding:0;border:2px solid var(--mute);border-radius:4px;background:var(--card);cursor:pointer;display:grid;place-content:center}
+.day input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.day input[type=checkbox]:checked::after{content:"";width:4px;height:9px;margin-top:-2px;border:solid var(--on);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.day{cursor:pointer}
+/* simulated GPA label above the score */
+.sumrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sim{display:grid;justify-items:end;gap:4px;flex:none}
+.sim span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sim .big{justify-self:end}
+/* grade breakdown toggle */
+summary{list-style:none;cursor:pointer;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open] summary::before{transform:rotate(45deg)}
+/* destructive and compact buttons */
+#clear{color:var(--bad);border-color:var(--bad);background:transparent}
+#clear:hover{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.course .remove{border:0;padding:0;width:100%;height:32px;font-size:20px;line-height:1;color:var(--mute)}
+.course .remove:hover{color:var(--bad)}
