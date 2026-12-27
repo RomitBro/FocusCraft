@@ -87,7 +87,7 @@ function render(){
     const table=el("table",{},el("tr",{},el("th",{textContent:"Grade"}),el("th",{textContent:"Final mark needed"})),
       ...r.opts[i].map(x=>el("tr",{},el("td",{textContent:x.g+" ("+x.pt.toFixed(2)+")"}),el("td",{textContent:x.need}))));
     return el("div",{className:"res"},el("div",{className:"row"},el("h3",{textContent:c.name}),
-      el("span",{className:o.need===null?"bad":"",textContent:o.need===null?"Cannot pass with this final":`Aim for grade ${o.g}`})),
+      el("span",{className:o.need===null?"goal bad":"goal",textContent:o.need===null?"Cannot pass with this final":`Aim for grade ${o.g}`})),
       el("div",{className:"big",textContent:o.need===null?"--":o.need+" / 100"}),slider,val,
       el("details",{},el("summary",{textContent:"Marks needed for every grade"}),el("div",{className:"scroll"},table)))}));
   showProj();
@@ -101,8 +101,9 @@ function render(){
     const box=el("input",{type:"checkbox",checked:!!S.done[d],id:"d"+d});
     const row=el("label",{className:"day"+(S.done[d]?" done":"")},);
     row.style.cssText="display:flex;font-size:14px;font-weight:400;color:inherit;align-items:flex-start";
-    const text=day.map((h,i)=>h?`${courses[i].name} ${h} h`:"").filter(Boolean).join(", ");
-    row.append(box,el("b",{textContent:"Day "+(d+1)}),el("span",{textContent:text+(d===ndays-1?". Light review only and sleep early.":"")}));
+    const pills=el("span",{className:"pills"},...day.flatMap((h,i)=>h?[el("span",{className:"pill",textContent:`${courses[i].name} ${h} h`})]:[]));
+    if(d===ndays-1)pills.append(el("span",{className:"pill note",textContent:"Light review only and sleep early"}));
+    row.append(box,el("b",{textContent:"Day "+(d+1)}),pills);
     box.onchange=()=>{S.done[d]=box.checked;row.classList.toggle("done",box.checked);save();count()};
     return row}));
   count();
